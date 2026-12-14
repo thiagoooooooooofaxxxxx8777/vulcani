@@ -1,0 +1,631 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I vulcani</title>
+<meta name="claude:search" content="Presentazione scolastica sui vulcani in forma di sito da scorrere, con foto e video veri: la struttura del vulcano su uno schema interattivo, un video di un'eruzione effusiva in Islanda e uno di un parossismo dell'Etna, tipi di vulcani, vulcani italiani e record. Una seconda sezione è un assistente a domande e risposte sui vulcani. Toni scuri con lava arancione, pensata per la LIM.">
+<style>
+:root{color-scheme:dark;--bg:#100b09;--bg2:#18110e;--card:#221815;--line:#3b2b24;--ink:#f7efe8;--muted:#cdbcae;--fire:#ff6a1a;--gold:#ffb23f;--red:#e0392b}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;overflow-x:clip}
+button{font:inherit}
+a{color:var(--gold)}
+header.top{position:fixed;inset:0 0 auto 0;height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;background:rgba(16,11,9,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:50}
+.brand{font-weight:800;font-size:19px;white-space:nowrap}
+.tabs{display:flex;gap:4px;background:#0b0706;border:1px solid var(--line);border-radius:999px;padding:4px}
+.tab{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.tab.on{background:linear-gradient(135deg,var(--fire),var(--red));color:#fff}
+.tab:focus-visible,.btn:focus-visible,.pbtn:focus-visible,.chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.slide{min-height:100vh;min-height:100svh;padding:92px 22px 48px;display:flex;align-items:center;position:relative}
+.slide:nth-of-type(even){background:var(--bg2)}
+.wrap{width:100%;max-width:1240px;margin:0 auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px;align-items:center}
+.two.wide{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.two.wide.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
+.kick{color:var(--gold);font-weight:700;font-size:15px}
+h1{font-size:clamp(58px,12vw,160px);line-height:.95;font-weight:900;letter-spacing:-.02em;color:#fff;text-shadow:0 4px 40px rgba(0,0,0,.6)}
+h2{font-size:clamp(32px,4.4vw,52px);line-height:1.05;margin:6px 0 16px;font-weight:850}
+h3{font-size:21px;line-height:1.2;margin-bottom:6px}
+p{color:var(--muted);margin-bottom:12px;max-width:62ch}
+p b,li b{color:var(--ink)}
+.fig{background:#0c0807;border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:0}
+.fig img,.fig video{display:block;width:100%;height:auto}
+.fig video{aspect-ratio:16/9;object-fit:cover;background:#000}
+.cap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.cap b{color:var(--gold)}
+.credit{font-size:12.5px;color:#9c8b7f}
+.btn{border:0;cursor:pointer;min-height:44px;padding:0 18px;border-radius:999px;background:linear-gradient(135deg,var(--fire),var(--red));color:#fff;font-weight:800;font-size:15px;white-space:nowrap}
+ul.facts{list-style:none;display:grid;gap:10px;margin-top:8px}
+ul.facts li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;color:var(--muted)}
+
+/* copertina */
+#s-intro{background:#000 url(media/litli-intero.jpg) center/cover no-repeat;overflow:hidden}
+#s-intro::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.45) 55%,rgba(0,0,0,.05) 100%)}
+#s-intro .wrap{position:relative}
+#s-intro p{margin-top:18px;font-size:clamp(18px,2vw,24px);max-width:30ch;color:#f1e4d8}
+.scrollcue{display:inline-block;margin-top:30px;color:#fff;text-decoration:none;font-weight:700;border:2px solid rgba(255,255,255,.5);border-radius:999px;padding:10px 20px}
+.herocred{position:absolute;right:16px;bottom:10px;font-size:12px;color:rgba(255,255,255,.7)}
+
+/* struttura */
+#struct{display:block;width:100%;height:auto}
+#struct .lb{cursor:pointer;transition:opacity .3s}
+#struct .lb rect{fill:rgba(10,6,4,.82);stroke:#fff;stroke-width:3}
+#struct .lb text{font:800 46px "Segoe UI",system-ui,sans-serif;fill:#fff}
+#struct .lb line{stroke:#fff;stroke-width:5}
+#struct .lb circle{fill:#fff}
+#struct.focus .lb:not(.on){opacity:.25}
+#struct .lb.on rect{stroke:var(--gold);stroke-width:7;fill:#b8400f}
+.parts{list-style:none;display:grid;gap:6px;margin-top:6px}
+.pbtn{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--fire);border-radius:12px;padding:7px 14px;color:var(--muted);cursor:pointer;font-size:15px;line-height:1.35}
+.pbtn b{display:block;color:var(--ink);font-size:17px}
+.pbtn.on{border-color:var(--gold);background:#3a2418}
+.pbtn .where{font-size:12.5px;font-weight:700;color:var(--gold);text-transform:none}
+
+/* tabella e card */
+.cmp{display:grid;gap:10px;margin-top:10px}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:10px}
+.row>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--muted)}
+.row>div:first-child{background:transparent;border:0;color:var(--ink);font-weight:800;padding-left:0}
+.row.h>div{font-weight:900;font-size:20px;color:#fff;border:0;min-height:120px;display:flex;align-items:flex-end;background-size:cover;background-position:center;text-shadow:0 2px 10px #000}
+.row.h>div:first-child{background:none;min-height:0}
+.row.h>div:nth-child(2){background-image:linear-gradient(transparent,rgba(0,0,0,.7)),url(media/effusiva.jpg)}
+.row.h>div:nth-child(3){background-image:linear-gradient(transparent,rgba(0,0,0,.7)),url(media/esplosiva.jpg)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.card .in{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card p{font-size:15.5px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.chips span{font-size:13px;font-weight:700;color:var(--gold);background:#3a2418;border-radius:999px;padding:4px 10px}
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.pics figure{margin:0;position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.pics img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.pics figcaption{position:absolute;inset:auto 0 0 0;padding:20px 8px 6px;font-size:13px;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stat .big{font-size:clamp(30px,3.6vw,46px);font-weight:900;line-height:1;color:var(--gold)}
+.stat h3{margin-top:8px}
+.stat p{font-size:15.5px;margin:0}
+#s-fine{background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.75)),url(media/etna16.jpg) center/cover}
+.credits{columns:2;column-gap:28px;font-size:13.5px;color:var(--muted)}
+.credits li{break-inside:avoid;margin:0 0 6px 18px}
+
+.dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:40}
+.dots a{width:14px;height:14px;border-radius:50%;border:2px solid var(--muted);display:block}
+.dots a.on{background:var(--fire);border-color:var(--fire)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* AI */
+#view-ai{display:none;min-height:100vh;min-height:100svh;padding:80px 16px 16px;background:linear-gradient(rgba(16,11,9,.9),rgba(16,11,9,.97)),url(media/etna2019.jpg) center/cover fixed}
+.chat{max-width:860px;margin:0 auto;display:flex;flex-direction:column;height:calc(100svh - 96px);min-height:480px}
+.chat-head{padding:6px 4px 14px}
+.chat-head h2{font-size:clamp(24px,3vw,34px);margin:0}
+.chat-head p{margin:0;font-size:15px}
+.msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:10px 4px}
+.msg{max-width:88%;padding:12px 16px;border-radius:18px;font-size:17px;line-height:1.5}
+.msg.bot{background:var(--card);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:6px}
+.msg.me{background:linear-gradient(135deg,var(--fire),var(--red));color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+.msg.bot b{color:var(--gold)}
+.msg.bot p{color:var(--ink);margin:0 0 8px}.msg.bot p:last-child{margin:0}
+.msg.bot ul{margin:6px 0 0 20px}
+.typing span{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted);margin-right:4px;animation:blink 1s infinite}
+.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+.sugg{display:flex;gap:8px;overflow-x:auto;padding:8px 2px}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer;font-size:14.5px}
+.ask{display:flex;gap:8px;padding-top:8px}
+.ask input{flex:1;min-height:52px;border-radius:999px;border:2px solid var(--line);background:#0b0706;color:var(--ink);padding:0 20px;font:inherit;font-size:17px}
+.ask input:focus{outline:none;border-color:var(--fire)}
+.ask .btn{min-height:52px;padding:0 22px}
+.note{font-size:13px;color:var(--muted);text-align:center;padding-top:8px}
+.print-only{display:none}
+
+/* una pagina per schermo */
+@media screen{
+  html.fitmode{scroll-snap-type:y mandatory;scroll-padding-top:0}
+  html.fitmode #view-pres .slide{height:100vh;height:100svh;min-height:0;padding:74px 56px 14px 22px;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
+  html.fitmode #view-pres .slide.free{height:auto;min-height:100svh;overflow:visible}
+  html.fitmode #view-pres .slide>.wrap{flex:none}
+}
+@media screen and (max-width:860px){html.fitmode{scroll-snap-type:y proximity}html.fitmode #view-pres .slide{padding:72px 12px 12px}}
+
+@media(max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){
+  .two,.two.wide,.two.wide.rev{grid-template-columns:minmax(0,1fr);gap:26px}
+  .two.wide.rev .fig{order:-1}
+  #s-struttura .two{grid-template-columns:minmax(0,1fr)!important}
+  .dots{display:none}
+  .slide{padding:84px 16px 40px;min-height:auto}
+  #s-intro{min-height:100svh;background-position:65% center}
+  #s-intro::before{background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.85))}
+  .credits{columns:1}
+}
+@media(max-width:600px){
+  header.top{padding:0 10px}
+  .brand{font-size:16px}
+  .tab{padding:0 14px;font-size:14px}
+  .parts,.cards,.stats{grid-template-columns:minmax(0,1fr)}
+  .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .row>div:first-child{grid-column:1/-1;padding:6px 0 0}
+  .row.h>div:first-child{display:none}
+  .msg{max-width:94%;font-size:16px}
+  .chat-head p{display:none}
+}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.ring{animation:none}html{scroll-behavior:auto}}
+
+@page{size:A4 landscape;margin:0}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{background:var(--bg)}
+  header.top,.dots,#view-ai,.btn,.scrollcue,.ring{display:none!important}
+  #view-pres{display:block!important}
+  .slide{height:210mm;min-height:0;padding:12mm 14mm;break-after:page;page-break-after:always;overflow:hidden;display:flex!important;align-items:center!important}
+  .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  .print-only{display:block}
+  h2{font-size:36px}
+  p,ul.facts li{font-size:14px}
+  .pbtn{font-size:12.5px;min-height:0;padding:4px 8px}
+  .card p,.stat p{font-size:13px}
+  .card img{aspect-ratio:16/10}
+  .two{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important;gap:28px!important}
+  .two.wide{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)!important}
+  .two.wide.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)!important}
+  .two.wide.rev .fig{order:0!important}
+  .parts{grid-template-columns:1fr 1fr!important}
+  .cards{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .row{grid-template-columns:150px minmax(0,1fr) minmax(0,1fr)!important}
+  .row>div:first-child{grid-column:auto!important;padding:12px 0!important}
+  .row.h>div:first-child{display:block!important}
+  #s-struttura .two{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)!important;gap:16px!important}
+  #s-struttura .parts{grid-template-columns:1fr!important;gap:3px}
+  #s-struttura .pbtn{font-size:11px;padding:3px 8px;line-height:1.25}
+  #s-struttura .pbtn b{font-size:12.5px}
+  #s-struttura .pbtn .where{font-size:9.5px}
+  #s-struttura h2{font-size:30px;margin-bottom:6px}
+  ul.facts{gap:6px}ul.facts li{padding:6px 12px}
+  .pics img{aspect-ratio:4/3}
+  .faq{columns:2;column-gap:12mm}
+  .faq div{break-inside:avoid;margin-bottom:5mm;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  .faq h3{font-size:16px;color:var(--gold)}
+  .faq p{font-size:13px;color:var(--ink);margin:0 0 4px;max-width:none}
+  #s-faq,#s-fonti{height:auto;display:block!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">🌋 I Vulcani</div>
+  <nav class="tabs" aria-label="Sezioni">
+    <button class="tab on" id="tab-pres" data-view="pres">Presentazione</button>
+    <button class="tab" id="tab-ai" data-view="ai">Chiedi all'AI</button>
+  </nav>
+</header>
+
+<main id="view-pres">
+
+<section class="slide" id="s-intro" data-t="Inizio">
+  <div class="wrap">
+    <div class="kick">Presentazione di scienze</div>
+    <h1>I VULCANI</h1>
+    <p>Come sono fatti, come eruttano e perché sono le montagne più vive della Terra.</p>
+    <a class="scrollcue" href="#s-cosa">Scorri verso il basso ↓</a>
+  </div>
+  <div class="herocred">Foto: il piccolo vulcano Litli-Hrútur in eruzione, Islanda 2023</div>
+</section>
+
+<section class="slide" id="s-cosa" data-t="Cos'è un vulcano">
+  <div class="wrap two">
+    <div class="reveal">
+      <div class="kick">1 · Introduzione</div>
+      <h2>Cos'è un vulcano?</h2>
+      <p>Un vulcano è un'apertura nella <b>crosta terrestre</b> da cui esce materiale fuso e caldissimo che viene dall'interno della Terra: il <b>magma</b>.</p>
+      <p>Sotto i nostri piedi, nel <b>mantello</b>, le rocce sono così calde (oltre 1.000 °C) che in alcuni punti fondono. Il magma è più leggero delle rocce intorno, quindi <b>sale verso l'alto</b>, si raccoglie in una camera magmatica e, quando la pressione è troppo forte, esce in superficie: è l'<b>eruzione</b>.</p>
+      <ul class="facts">
+        <li><b>Magma</b> = roccia fusa sotto terra. Quando esce fuori si chiama <b>lava</b>.</li>
+        <li>La parola "vulcano" viene da <b>Vulcano</b>, il dio romano del fuoco, e dall'isola di Vulcano in Sicilia.</li>
+      </ul>
+    </div>
+    <figure class="fig reveal">
+      <img src="media/iss.jpg" alt="L'Etna in eruzione fotografato dalla Stazione Spaziale Internazionale">
+      <figcaption class="cap"><span><b>L'Etna in eruzione visto dallo spazio</b>, dalla Stazione Spaziale Internazionale (2002)</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="slide" id="s-struttura" data-t="Com'è fatto">
+  <div class="wrap two wide rev" style="max-width:1500px;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:32px">
+    <div class="reveal">
+      <div class="kick">2 · La struttura</div>
+      <h2>Com'è fatto un vulcano</h2>
+      <p>Un vulcano <b>tagliato a metà</b>, come una torta: così si vede anche la parte nascosta sotto terra. Tocca una parte per trovarla nel disegno.</p>
+      <ul class="parts" id="parts"></ul>
+    </div>
+    <figure class="fig reveal">
+      <svg id="struct" viewBox="0 0 1800 1150" role="img" aria-label="Vulcano tagliato a metà con le sue parti indicate">
+        <image href="media/sezione.jpg" x="0" y="0" width="1800" height="1150"/>
+        <g id="lbls"></g>
+      </svg>
+      <figcaption class="cap"><span><b>Modello 3D:</b> vulcano tagliato a metà. Il magma (arancione) sale dalla camera magmatica fino al cratere.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="slide" id="s-effusiva" data-t="Eruzione effusiva">
+  <div class="wrap two wide">
+    <figure class="fig reveal">
+      <video src="media/effusiva.mp4" poster="media/effusiva.jpg" muted loop playsinline preload="metadata" controls></video>
+      <figcaption class="cap"><span><b>Video vero:</b> il cratere del vulcano Litli-Hrútur, Islanda, 2023</span></figcaption>
+      <div class="pics" style="grid-template-columns:1fr 1fr;padding:10px;margin:0">
+        <figure><img src="media/litli-intero.jpg" alt="Il vulcano Litli-Hrútur intero mentre erutta, con il fiume di lava"><figcaption>Lo stesso vulcano visto intero: la lava esce e scende a valle</figcaption></figure>
+        <figure><img src="media/litli-lago.jpg" alt="Il lago di lava del Litli-Hrútur con fontane di lava"><figcaption>Il lago di lava con le fontane</figcaption></figure>
+      </div>
+    </figure>
+    <div class="reveal">
+      <div class="kick">3 · Le eruzioni</div>
+      <h2>Eruzione effusiva</h2>
+      <p>Il magma è <b>fluido</b> (come miele caldo) e contiene <b>pochi gas</b>. I gas escono facilmente, quindi non ci sono grandi esplosioni.</p>
+      <ul class="facts">
+        <li><b>Cosa succede:</b> la lava ribolle nel cratere, fa piccole fontane e poi scende in <b>colate</b>.</li>
+        <li><b>Velocità della lava:</b> di solito pochi km/h, a volte quanto una persona che cammina.</li>
+        <li><b>Vulcani tipici:</b> quelli dell'<b>Islanda</b> e delle <b>Hawaii</b>, larghi e poco ripidi.</li>
+        <li><b>Pericolo:</b> distrugge case e strade, ma di solito le persone hanno il tempo di allontanarsi.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-esplosiva" data-t="Eruzione esplosiva">
+  <div class="wrap two wide rev">
+    <div class="reveal">
+      <div class="kick">3 · Le eruzioni</div>
+      <h2>Eruzione esplosiva</h2>
+      <p>Il magma è <b>denso</b> e pieno di <b>gas</b>. I gas restano intrappolati finché la pressione diventa enorme e il vulcano <b>esplode</b>.</p>
+      <ul class="facts">
+        <li><b>Nel video:</b> il vulcano Kanlaon (Filippine) esplode di giorno. Si vede tutta la montagna: la <b>colonna di cenere</b> sale a forma di fungo e poi una <b>nube ardente</b> scende veloce lungo il fianco destro.</li>
+        <li><b>Cosa esce:</b> cenere, <b>lapilli</b> e <b>bombe vulcaniche</b>. La nube ardente è velocissima (oltre 100 km/h) e caldissima: è la parte più pericolosa.</li>
+        <li><b>In Italia:</b> l'<b>Etna</b> fa esplosioni e fontane di lava alte anche oltre 1 km. Il <b>Vesuvio</b> nel 79 d.C. fece un'eruzione esplosiva enorme che seppellì Pompei.</li>
+      </ul>
+      <div class="pics">
+        <figure><img src="media/mayon-cenere.jpg" alt="Colonna di cenere del vulcano Mayon"><figcaption>Colonna di cenere (Mayon)</figcaption></figure>
+        <figure><img src="media/mayon-lava.jpg" alt="Lava e lapilli lanciati dal vulcano Mayon"><figcaption>Lava lanciata in aria (Mayon)</figcaption></figure>
+        <figure><img src="media/msh.jpg" alt="Eruzione del Monte Sant'Elena nel 1980"><figcaption>Sant'Elena, USA, 1980</figcaption></figure>
+      </div>
+    </div>
+    <figure class="fig reveal">
+      <video src="media/esplosiva.mp4" poster="media/esplosiva.jpg" muted loop playsinline preload="metadata" controls></video>
+      <figcaption class="cap"><span><b>Video vero:</b> esplosione del vulcano Kanlaon, Filippine, 9 dicembre 2024</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="slide" id="s-confronto" data-t="Confronto">
+  <div class="wrap reveal">
+    <div class="kick">4 · Confronto</div>
+    <h2>Effusiva o esplosiva?</h2>
+    <div class="cmp">
+      <div class="row h"><div></div><div>Effusiva</div><div>Esplosiva</div></div>
+      <div class="row"><div>Magma</div><div>Fluido, povero di gas</div><div>Denso o ricco di gas</div></div>
+      <div class="row"><div>Cosa esce</div><div>Colate e fontane di lava</div><div>Ceneri, lapilli, bombe, nubi ardenti</div></div>
+      <div class="row"><div>Forma del vulcano</div><div>A scudo: largo e basso</div><div>A strato: alto e ripido</div></div>
+      <div class="row"><div>Pericolo</div><div>Lento: si può scappare</div><div>Rapido e molto pericoloso</div></div>
+      <div class="row"><div>Esempi</div><div>Hawaii, Islanda</div><div>Kanlaon, Vesuvio, Sant'Elena</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-tipi" data-t="Tipi di vulcani">
+  <div class="wrap reveal">
+    <div class="kick">5 · Le forme</div>
+    <h2>I tipi di vulcani</h2>
+    <div class="cards" id="tipi"></div>
+  </div>
+</section>
+
+<section class="slide" id="s-italia" data-t="Vulcani italiani">
+  <div class="wrap reveal">
+    <div class="kick">6 · L'Italia</div>
+    <h2>I vulcani italiani</h2>
+    <p>L'Italia è uno dei Paesi con più vulcani attivi d'Europa, perché qui si scontrano la placca africana e quella euroasiatica.</p>
+    <div class="cards" id="italia"></div>
+  </div>
+</section>
+
+<section class="slide" id="s-record" data-t="Record">
+  <div class="wrap reveal">
+    <div class="kick">7 · Curiosità</div>
+    <h2>I record dei vulcani</h2>
+    <div class="stats" id="record"></div>
+  </div>
+</section>
+
+<section class="slide" id="s-fine" data-t="Fine">
+  <div class="wrap reveal" style="text-align:center">
+    <h1 style="font-size:clamp(46px,8vw,110px)">Grazie!</h1>
+    <p style="margin:16px auto 24px;font-size:20px;color:#f1e4d8">Hai una domanda sui vulcani? Chiedila all'AI.</p>
+    <button class="btn" data-go="ai" style="font-size:18px;min-height:56px;padding:0 28px">Fai una domanda all'AI →</button>
+  </div>
+</section>
+
+<section class="slide" id="s-fonti" data-t="Fonti">
+  <div class="wrap">
+    <div class="kick">Fonti</div>
+    <h2 style="font-size:28px">Foto e video</h2>
+    <p>Tutte le foto e i video sono veri e vengono da Wikimedia Commons, con licenza libera.</p>
+    <ul class="credits" id="credits"></ul>
+  </div>
+</section>
+
+<section class="slide print-only" id="s-faq">
+  <div class="wrap">
+    <div class="kick">Domande e risposte</div>
+    <h2>Chiedi all'AI: le domande più frequenti</h2>
+    <div class="faq" id="faq"></div>
+  </div>
+</section>
+
+</main>
+
+<section id="view-ai">
+  <div class="chat">
+    <div class="chat-head">
+      <h2>🌋 Chiedi all'AI dei vulcani</h2><p>Scrivi una domanda sui vulcani: crateri, eruzioni, record, vulcani famosi…</p>
+    </div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="sugg" id="sugg"></div>
+    <form class="ask" id="ask">
+      <input id="q" autocomplete="off" placeholder="Es. Qual è il vulcano più grande del mondo?" aria-label="La tua domanda">
+      <button class="btn" type="submit">Invia</button>
+    </form>
+    <div class="note">Risponde usando la sua enciclopedia sui vulcani, anche senza internet.</div>
+  </div>
+</section>
+
+<nav class="dots" id="dots" aria-label="Vai alla sezione"></nav>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const PDF=/pdf/.test(location.search);
+const rnd=(a,b)=>a+Math.random()*(b-a);
+
+/* ---------- contenuti ---------- */
+const PARTS=[ // nome, dove si trova, spiegazione, etichetta [x,y], punto indicato [x,y] (coordinate della foto)
+ ['Camera magmatica','Sotto terra, a chilometri di profondità','Un enorme "serbatoio" di roccia fusa, il magma. Quando si riempie troppo, la pressione spinge il magma verso l\'alto.',[1180,1060],[1010,960]],
+ ['Crosta terrestre','Sotto il vulcano','Gli strati di roccia della Terra su cui poggia il vulcano. Il magma ci passa attraverso.',[40,860],[200,800]],
+ ['Camino','Dentro la montagna','Il condotto, come un tubo, da cui il magma sale dalla camera magmatica fino in cima.',[960,770],[870,720]],
+ ['Filone','Dentro la montagna','Una crepa laterale riempita di magma. A volte arriva sul fianco e apre una bocca nuova.',[1290,390],[1150,525]],
+ ['Strati di lava e cenere','Il cono','La montagna è fatta di tanti strati: ogni eruzione aggiunge lava e cenere sopra la precedente.',[60,440],[560,580]],
+ ['Cratere','In cima','L\'apertura a forma di conca in cima al vulcano: da qui escono lava, gas e cenere.',[380,250],[850,340]],
+ ['Nube di cenere','In cielo','Gas, cenere e lapilli lanciati in alto dall\'eruzione. Il vento la porta anche a centinaia di km.',[1230,110],[1000,140]]
+];
+const TIPI=[
+ ['A scudo','Larghi e poco ripidi, nati da tante colate di lava fluida.','Mauna Loa (Hawaii)','maunaloa'],
+ ['A strato','Alti e ripidi, fatti di strati di lava e cenere. Eruzioni spesso esplosive.','Arenal (Costa Rica)','arenal'],
+ ['Cono di scorie','Piccoli coni di lapilli e scorie, nati spesso in poco tempo.','Paricutín (Messico)','paricutin'],
+ ['Caldera','Grande conca che si forma quando la cima crolla dopo un\'eruzione.','Crater Lake (USA)','craterlake']
+];
+const ITA=[
+ ['Etna','Sicilia · circa 3.300–3.400 m','Nella foto, l\'Etna innevato visto dall\'aereo: si vede tutta la montagna. È il vulcano attivo più alto d\'Europa, con 4 crateri in cima e circa 300 coni sui fianchi.',['Attivo','Fontane di lava'],'etna-aereo'],
+ ['Vesuvio','Campania · 1.281 m','Nella foto, il Vesuvio dietro agli scavi di Pompei, la città che seppellì nel 79 d.C. L\'ultima eruzione è del 1944.',['Quiescente','Esplosivo'],'vesuvio-pompei'],
+ ['Stromboli','Isole Eolie · 924 m','Nella foto, l\'isola vista dall\'aereo: tutta l\'isola è il vulcano, e in cima esce il fumo. Erutta quasi di continuo da almeno 2.000 anni.',['Sempre attivo','Stromboliano'],'stromboli-aereo'],
+ ['Campi Flegrei','Campania · vicino a Napoli','Nella foto, la zona vista dallo spazio: ogni cerchio è un antico cratere (Astroni, Solfatara, Monte Nuovo…). Insieme formano un\'unica enorme caldera.',['Supervulcano','Bradisismo'],'flegrei']
+];
+const REC=[
+ ['6.893 m','Il più alto','Ojos del Salado, al confine tra Cile e Argentina.'],
+ ['Mauna Loa','Il più grande','Alle Hawaii: dal fondo dell\'oceano è alto circa 9 km. Volume di circa 75.000 km³.'],
+ ['22 km','Il più alto del Sistema solare','Olympus Mons, su Marte: largo circa 600 km.'],
+ ['1815','L\'eruzione più potente della storia recente','Tambora (Indonesia): il 1816 fu "l\'anno senza estate".'],
+ ['57 km','La colonna eruttiva più alta mai misurata','Hunga Tonga (Oceano Pacifico), gennaio 2022.'],
+ ['≈ 1.350','Vulcani potenzialmente attivi','Sulla terraferma. Sott\'acqua ce ne sono molti di più.']
+];
+const CRED=[ // cosa, autore, licenza, pagina
+ ['Copertina ed effusiva: Litli-Hrútur intero','Anthony Quintano','CC BY 2.0','Litli-Hrútur_-_Volcanic_Eruption_in_Iceland_July_2023_(53062519222).jpg'],
+ ['Lago di lava del Litli-Hrútur','Giles Laurent','CC BY-SA 4.0','001_Volcano_eruption_of_Litli-Hrútur_in_Iceland_in_2023_Photo_by_Giles_Laurent.jpg'],
+ ['L\'Etna visto dallo spazio','NASA','Pubblico dominio','Etna_eruption_seen_from_the_International_Space_Station.jpg'],
+ ['Video: Litli-Hrútur, Islanda 2023','Giles Laurent','CC BY-SA 4.0','007_Volcano_eruption_of_Litli-Hrútur_in_Iceland_in_2023_Video_by_Giles_Laurent.webm'],
+ ['Video: esplosione del Kanlaon 2024','PHIVOLCS-DOST','Pubblico dominio','An_explosive_eruption_occurred_at_Kanlaon_Volcano_on_December_9,_2024.webm'],
+ ['Mayon, colonna di cenere','Darkimages08','CC BY-SA 4.0','Mayon_Volcano_Eruption_2.jpg'],
+ ['Mayon, lava lanciata in aria','Darkimages08','CC BY-SA 4.0','Mayon_Volcano_Eruption_4.jpg'],
+ ['Monte Sant\'Elena 1980','Austin Post, USGS','Pubblico dominio','MSH80_eruption_mount_st_helens_05-18-80.jpg'],
+ ['Mauna Loa','J.D. Griggs, USGS','Pubblico dominio','Mauna_Loa_Volcano.jpg'],
+ ['Arenal','Rhododendrites','CC BY-SA 4.0','Arenal_volcano_(70785p).jpg'],
+ ['Paricutín','Karla Yannín Alcázar Quintero','CC BY 2.0','Paricutin.jpg'],
+ ['Crater Lake','WolfmanSF','CC BY-SA 3.0','Crater_Lake_winter_pano2.jpg'],
+ ['Etna dall\'aereo','Andrzej Otrębski','CC BY-SA 4.0','Etna_aerial.jpg'],
+ ['Pompei e il Vesuvio','Carsten Steger','CC BY-SA 4.0','Aerial_image_of_Pompeii_and_Mount_Vesuvius_(view_from_the_southeast).jpg'],
+ ['Stromboli dall\'aereo','Carsten Steger','CC BY-SA 4.0','Aerial_image_of_Stromboli_(view_from_the_northeast).jpg'],
+ ['Campi Flegrei dallo spazio','NASA','Pubblico dominio','Pozzuoli_NASA_ISS004-E-5376_added_names.jpg'],
+ ['Etna, colata del 2021 (pagina finale)','Pierre Markuse','CC BY 2.0','Mount_Etna_Volcano_with_lava_flow_from_the_16th_paroxysm,_Sicily,_Italy_-_March_25th,_2021_(51073623491).jpg'],
+ ['Sfondo della sezione AI: Etna 2019','andrea','CC BY-SA 2.0','Eruzione_Etna_19_07_2019_(48329504561).jpg']
+];
+
+$('#parts').innerHTML=PARTS.map((p,i)=>`<li><button class="pbtn" data-p="${i}"><span class="where">${p[1]}</span><b>${p[0]}</b>${p[2]}</button></li>`).join('');
+{ // etichette sulla foto
+  const NS='http://www.w3.org/2000/svg',g=$('#lbls');
+  PARTS.forEach((p,i)=>{
+    const [lx,ly]=p[3],[tx,ty]=p[4];
+    const el=document.createElementNS(NS,'g');el.setAttribute('class','lb');el.dataset.p=i;
+    el.innerHTML=`<line x1="${tx}" y1="${ty}" x2="${lx+20}" y2="${ly}"/><circle cx="${tx}" cy="${ty}" r="12"/><rect rx="18"/><text x="${lx+22}" y="${ly+16}">${p[0]}</text>`;
+    g.appendChild(el);
+    const b=el.querySelector('text').getBBox(),r=el.querySelector('rect');
+    r.setAttribute('x',b.x-22);r.setAttribute('y',b.y-12);r.setAttribute('width',b.width+44);r.setAttribute('height',b.height+24);
+    const cx=Math.max(b.x-22,Math.min(tx,b.x+b.width+22)),cy=Math.max(b.y-12,Math.min(ty,b.y+b.height+12));
+    const ln=el.querySelector('line');ln.setAttribute('x2',cx);ln.setAttribute('y2',cy);
+  });
+}
+$('#tipi').innerHTML=TIPI.map(t=>`<div class="card"><img src="media/${t[3]}.jpg" alt="${t[2]}" loading="lazy"><div class="in"><h3>${t[0]}</h3><p>${t[1]}</p><div class="chips"><span>${t[2]}</span></div></div></div>`).join('');
+$('#italia').innerHTML=ITA.map(t=>`<div class="card"><img src="media/${t[4]}.jpg" alt="${t[0]}" loading="lazy"><div class="in"><h3>${t[0]}</h3><div class="kick" style="font-size:14px">${t[1]}</div><p>${t[2]}</p><div class="chips">${t[3].map(c=>`<span>${c}</span>`).join('')}</div></div></div>`).join('');
+$('#record').innerHTML=REC.map(r=>`<div class="stat"><div class="big">${r[0]}</div><h3>${r[1]}</h3><p>${r[2]}</p></div>`).join('');
+$('#credits').innerHTML=CRED.map(c=>`<li><b>${c[0]}</b>: ${c[1]}, ${c[2]} · <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c[3])}" target="_blank" rel="noopener">Wikimedia Commons</a></li>`).join('');
+
+/* schema interattivo */
+let cur=-1;
+document.querySelectorAll('.pbtn,#struct .lb').forEach(b=>b.addEventListener('click',()=>{
+  const i=+b.dataset.p;cur=cur===i?-1:i;
+  $('#struct').classList.toggle('focus',cur>=0);
+  document.querySelectorAll('.pbtn,#struct .lb').forEach(x=>x.classList.toggle('on',+x.dataset.p===cur));
+}));
+
+/* video: partono da soli quando li vedi */
+const vids=[...document.querySelectorAll('video')];
+if(PDF)vids.forEach(v=>{v.preload='none';v.removeAttribute('src');v.load();});
+
+/* ---------- navigazione ---------- */
+const slides=[...document.querySelectorAll('#view-pres .slide:not(.print-only)')];
+$('#dots').innerHTML=slides.map(s=>`<a href="#${s.id}" title="${s.dataset.t}" aria-label="${s.dataset.t}"></a>`).join('');
+const dotEls=[...document.querySelectorAll('#dots a')];
+let curSlide=0;
+if(PDF){document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'));}
+else{
+  const revObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revObs.unobserve(e.target);}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(e=>revObs.observe(e));
+  const vidObs=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.currentTime=v.dataset.seen?v.currentTime:0;v.dataset.seen=1;const p=v.play();if(p)p.catch(()=>{});}else v.pause();}),{threshold:.4});
+  vids.forEach(v=>vidObs.observe(v));
+  const slideObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){curSlide=slides.indexOf(e.target);dotEls.forEach((d,i)=>d.classList.toggle('on',i===curSlide));}}),{threshold:.5});
+  slides.forEach(s=>slideObs.observe(s));
+}
+/* ogni sezione grande quanto lo schermo: il contenuto si rimpicciolisce quanto serve per vedersi tutto */
+function fit(){
+  if(PDF)return;
+  const narrow=innerWidth<=860;
+  slides.forEach(s=>{
+    const w=s.querySelector(':scope>.wrap');if(!w)return;
+    if(w.dataset.mw===undefined)w.dataset.mw=w.style.maxWidth;
+    s.classList.remove('free');w.style.zoom='';w.style.width='';w.style.maxWidth=w.dataset.mw;
+    const MW=parseFloat(getComputedStyle(w).maxWidth)||1240;
+    const cs=getComputedStyle(s);
+    const aW=s.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    const aH=s.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+    const MZ=innerWidth>=1300&&innerHeight>=700?Math.min(1.6,innerWidth/1250):1;let z=1;
+    for(let k=0;k<8;k++){
+      const W=Math.min(MW,aW/z);w.style.maxWidth='none';w.style.width=W+'px';
+      const h=w.getBoundingClientRect().height;const nz=Math.min(MZ,aH/h*.97);
+      if(Math.abs(nz-z)<.005){z=nz;break;}z=nz;
+    }
+    if(z<(narrow?.72:.45)){s.classList.add('free');w.style.width='';w.style.maxWidth=w.dataset.mw;w.style.zoom='';return;}
+    w.style.width=Math.min(MW,aW/z)+'px';w.style.zoom=z;
+    for(let k=0;k<4;k++){const r=w.getBoundingClientRect().height;if(r<=aH)break;z*=aH/r*.99;w.style.width=Math.min(MW,aW/z)+'px';w.style.zoom=z;}
+  });
+}
+if(!PDF){
+  document.documentElement.classList.add('fitmode');
+  let ft;const refit=()=>{clearTimeout(ft);ft=setTimeout(fit,120);};
+  addEventListener('resize',refit);addEventListener('load',fit);
+  document.querySelectorAll('#view-pres img').forEach(i=>{i.loading='eager';if(!i.complete)i.addEventListener('load',refit);});
+  if(document.fonts)document.fonts.ready.then(fit);
+  fit();
+}
+dotEls.forEach((d,i)=>d.addEventListener('click',e=>{e.preventDefault();slides[i].scrollIntoView({behavior:'smooth'});}));
+window.addEventListener('beforeprint',()=>{document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'));document.documentElement.classList.remove('fitmode');slides.forEach(s=>{const w=s.querySelector(':scope>.wrap');if(w){w.style.zoom='';w.style.width='';w.style.maxWidth=w.dataset.mw||'';}});});
+window.addEventListener('afterprint',()=>{if(!PDF){document.documentElement.classList.add('fitmode');fit();}});
+document.addEventListener('keydown',e=>{
+  if(document.activeElement&&document.activeElement.tagName==='INPUT')return;
+  if($('#view-pres').style.display==='none')return;
+  const k=e.key;let d=0;
+  if(k==='ArrowDown'||k==='ArrowRight'||k==='PageDown')d=1;else if(k==='ArrowUp'||k==='ArrowLeft'||k==='PageUp')d=-1;
+  if(d){e.preventDefault();slides[Math.max(0,Math.min(slides.length-1,curSlide+d))].scrollIntoView({behavior:'smooth'});}
+});
+
+function show(v){
+  $('#view-pres').style.display=v==='ai'?'none':'block';
+  $('#view-ai').style.display=v==='ai'?'block':'none';
+  $('#dots').style.visibility=v==='ai'?'hidden':'visible';
+  $('#tab-pres').classList.toggle('on',v!=='ai');$('#tab-ai').classList.toggle('on',v==='ai');
+  if(v==='ai'){vids.forEach(x=>x.pause());window.scrollTo(0,0);if(!msgs.children.length)hello();setTimeout(()=>{if(matchMedia('(min-width:861px)').matches)$('#q').focus();},50);}
+  if(location.hash!=='#ai'&&v==='ai')history.replaceState(null,'','#ai');
+  if(v!=='ai'&&location.hash==='#ai')history.replaceState(null,'',location.pathname+location.search);
+}
+document.querySelectorAll('[data-view],[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view||b.dataset.go)));
+
+/* ---------- AI dei vulcani ---------- */
+const KB=[
+{k:['ciao','buongiorno','salve','chi sei','come ti chiami','ehi'],a:`<p>Ciao! Sono l'AI dei vulcani 🌋. Chiedimi qualsiasi cosa: come è fatto un vulcano, i tipi di eruzione, i vulcani più grandi del mondo, l'Etna, il Vesuvio, Pompei…</p>`},
+{k:['grazie','grazie mille','bravo','brava'],a:`<p>Prego! Se hai altre domande sui vulcani, sono qui. 🔥</p>`},
+{q:'Cos\'è un vulcano?',pr:1,k:['cos e un vulcano','che cos e','cosa e un vulcano','definizione','significa vulcano'],a:`<p>Un <b>vulcano</b> è un'apertura nella crosta terrestre da cui esce <b>magma</b> (roccia fusa) insieme a gas, ceneri e frammenti di roccia. Col tempo il materiale che esce si accumula e forma una montagna: il <b>cono vulcanico</b>.</p>`},
+{q:'Com\'è fatto un vulcano?',pr:1,k:['com e fatto','struttura','parti','formato','composto','sezione','interno del vulcano','come e formato'],a:`<p>Le parti principali di un vulcano sono:</p><ul><li><b>Camera magmatica</b>: il serbatoio di magma in profondità.</li><li><b>Camino</b>: il condotto da cui sale il magma.</li><li><b>Cratere</b>: l'apertura in cima.</li><li><b>Cono</b>: la montagna fatta di strati di lava e cenere.</li><li><b>Coni secondari</b>: piccoli vulcani sui fianchi.</li></ul>`},
+{q:'Che differenza c\'è tra magma e lava?',pr:1,k:['magma','lava e magma','differenza magma','magma lava'],a:`<p>Sono la stessa cosa, roccia fusa, ma in posti diversi: si chiama <b>magma</b> quando è <b>sotto terra</b> e <b>lava</b> quando esce <b>in superficie</b>. Uscendo, il magma perde gran parte dei suoi gas.</p>`},
+{k:['camera magmatica','serbatoio','profondita'],a:`<p>La <b>camera magmatica</b> è una zona sotto il vulcano, di solito tra <b>2 e 10 km</b> di profondità, dove si accumula il magma. Quando è troppo piena e la pressione cresce, il magma risale nel camino e avviene l'eruzione.</p>`},
+{q:'Quanti crateri può avere un vulcano?',pr:1,k:['crateri','cratere','quanti crateri','numero di crateri','massimo crateri','bocche'],a:`<p>Non c'è un numero massimo: un vulcano ha di solito <b>un cratere principale</b> in cima, ma può averne molti altri sui fianchi (<b>crateri secondari</b> o avventizi).</p><ul><li>L'<b>Etna</b> ha <b>4 crateri sommitali</b> e circa <b>300 coni e crateri</b> sui fianchi.</li><li>L'<b>Olympus Mons</b> su Marte ha in cima una caldera fatta di <b>6 crateri</b> uniti tra loro.</li><li>Il <b>Mauna Loa</b> ha una grande caldera in cima e centinaia di bocche lungo le sue fratture.</li></ul>`},
+{q:'Qual è il vulcano più grande del mondo?',pr:1,k:['piu grande','piu grosso','grosso','grande del mondo','enorme','gigante','mauna loa','dimensioni'],a:`<p>Il vulcano attivo più grande della Terra è il <b>Mauna Loa</b>, nelle <b>isole Hawaii</b> (Stati Uniti, Oceano Pacifico).</p><ul><li>È alto <b>4.169 m</b> sul mare, ma partendo dal fondo dell'oceano misura circa <b>9 km</b>.</li><li>Ha un volume di circa <b>75.000 km³</b>.</li><li>In cima ha una grande caldera, il <b>Mokuʻāweoweo</b> (lunga circa 6 km), più diversi crateri a pozzo e centinaia di bocche lungo le fratture.</li><li>L'ultima eruzione è del <b>2022</b>.</li></ul>`},
+{q:'Qual è il vulcano più alto del mondo?',pr:1,k:['piu alto','altezza','alto del mondo','ojos del salado','mauna kea'],a:`<p>Il vulcano più alto sul livello del mare è l'<b>Ojos del Salado</b>, sulle Ande, al confine tra <b>Cile e Argentina</b>: <b>6.893 m</b>.</p><p>Se invece si misura dalla base, vince il <b>Mauna Kea</b> (Hawaii): circa <b>10.200 m</b> dal fondo dell'oceano, più dell'Everest!</p>`},
+{q:'Esistono vulcani su altri pianeti?',pr:1,k:['marte','olympus mons','altri pianeti','spazio','sistema solare','giove','luna','venere'],a:`<p>Sì! Il vulcano più grande del <b>Sistema solare</b> è l'<b>Olympus Mons</b>, su <b>Marte</b>: alto circa <b>22 km</b> (quasi 3 volte l'Everest) e largo circa <b>600 km</b>.</p><p>Il corpo celeste più vulcanico è <b>Io</b>, una luna di Giove, con oltre <b>400 vulcani attivi</b>. Anche Venere è piena di vulcani.</p>`},
+{q:'Cos\'è un\'eruzione effusiva?',pr:1,k:['effusiva','effusive','colata','colate','tranquilla'],a:`<p>Nell'<b>eruzione effusiva</b> il magma è <b>fluido</b> e povero di gas: esce senza grandi esplosioni e forma <b>fontane</b> e <b>colate di lava</b> che scendono lentamente. È tipica dei vulcani a scudo come quelli delle <b>Hawaii</b>, e capita spesso anche sull'<b>Etna</b>.</p>`},
+{q:'Cos\'è un\'eruzione esplosiva?',pr:1,k:['esplosiva','esplosive','esplosione','esplode','scoppia','boom'],a:`<p>Nell'<b>eruzione esplosiva</b> il magma è <b>denso</b> e pieno di <b>gas</b> intrappolati. Quando la pressione è troppa, il vulcano esplode e lancia <b>ceneri, lapilli e bombe vulcaniche</b>. Si forma una <b>colonna eruttiva</b> alta chilometri e a volte una <b>nube ardente</b>. Esempio: il <b>Vesuvio</b> nel 79 d.C.</p>`},
+{k:['differenza','differenze','confronto','effusiva esplosiva','tipi di eruzione','quali eruzioni'],a:`<p>Ci sono due grandi famiglie di eruzioni:</p><ul><li><b>Effusive</b>: magma fluido e con pochi gas → colate di lava.</li><li><b>Esplosive</b>: magma denso e con molti gas → esplosioni, ceneri, nubi ardenti.</li></ul><p>I vulcanologi le dividono anche in tipi: <b>hawaiana</b>, <b>stromboliana</b>, <b>vulcaniana</b>, <b>pliniana</b> e <b>peleana</b> (dalla più tranquilla alla più violenta).</p>`},
+{k:['hawaiana','stromboliana','vulcaniana','pliniana','peleana','plinio'],a:`<ul><li><b>Hawaiana</b>: fontane e colate di lava fluida.</li><li><b>Stromboliana</b>: piccole esplosioni regolari, come allo Stromboli.</li><li><b>Vulcaniana</b>: esplosioni brevi e violente con molta cenere.</li><li><b>Pliniana</b>: colonna eruttiva altissima, come il Vesuvio nel 79 d.C. (descritta da <b>Plinio il Giovane</b>).</li><li><b>Peleana</b>: nubi ardenti che scendono dai fianchi, come al Monte Pelée nel 1902.</li></ul>`},
+{q:'Quali tipi di vulcani esistono?',pr:1,k:['tipi di vulcani','forme','scudo','strato','stratovulcano','cono di scorie','tipologie','forma'],a:`<ul><li><b>Vulcani a scudo</b>: larghi e bassi, colate fluide (Mauna Loa).</li><li><b>Stratovulcani</b>: alti e ripidi, a strati di lava e cenere, spesso esplosivi (Vesuvio, Fuji, Etna).</li><li><b>Coni di scorie</b>: piccoli, fatti di lapilli (Paricutín).</li><li><b>Caldere</b>: grandi conche nate dal crollo della cima (Campi Flegrei).</li></ul>`},
+{q:'Quanto è calda la lava?',pr:1,k:['temperatura','calda','caldo','gradi','quanto scotta'],a:`<p>La lava è caldissima: tra circa <b>700 °C</b> e <b>1.200 °C</b>. La lava basaltica, quella più fluida (Hawaii, Etna), arriva a <b>1.100–1.200 °C</b>. Per confronto, un forno da cucina arriva a circa 250 °C!</p>`},
+{k:['pahoehoe','aa','cuscino','tipi di lava','lava a corda'],a:`<p>Esistono vari tipi di lava solidificata:</p><ul><li><b>Pahoehoe</b> (lava a corda): liscia e ondulata.</li><li><b>Aa</b>: ruvida, fatta di blocchi taglienti.</li><li><b>Lava a cuscino</b>: si forma sott'acqua, a forma di grossi cuscini.</li></ul><p>I nomi pahoehoe e aa vengono dalla lingua hawaiana.</p>`},
+{q:'Cos\'è una nube ardente?',pr:1,k:['nube ardente','piroclastic','flusso piroclastico','nube','nuvola'],a:`<p>La <b>nube ardente</b> (o flusso piroclastico) è una valanga di <b>gas caldissimi, cenere e rocce</b> che scende dai fianchi del vulcano a più di <b>100 km/h</b>, a temperature di centinaia di gradi. È il fenomeno vulcanico più pericoloso: fu questo a uccidere gli abitanti di Pompei ed Ercolano.</p>`},
+{k:['lapilli','bombe','bomba','cenere','ceneri','tefra','piroclasti','sassi'],a:`<p>Il materiale lanciato in aria si chiama <b>tefra</b> o piroclasti:</p><ul><li><b>Ceneri</b>: meno di 2 mm, possono viaggiare per migliaia di km.</li><li><b>Lapilli</b>: da 2 a 64 mm, come sassolini.</li><li><b>Bombe vulcaniche</b>: oltre 64 mm, possono essere grandi come un'auto.</li></ul>`},
+{q:'Quanti vulcani ci sono nel mondo?',pr:1,k:['quanti vulcani','numero di vulcani','vulcani nel mondo','quanti ce ne sono','attivi nel mondo'],a:`<p>Sulla terraferma ci sono circa <b>1.350 vulcani potenzialmente attivi</b>. Ogni anno ne eruttano tra <b>50 e 70</b>. Sotto gli oceani ce ne sono moltissimi di più, la maggior parte sconosciuti!</p>`},
+{k:['anello di fuoco','cintura di fuoco','pacifico','dove sono','dove si trovano i vulcani'],a:`<p>Circa il <b>75%</b> dei vulcani attivi si trova nell'<b>Anello di fuoco del Pacifico</b>, una fascia lunga circa 40.000 km intorno all'Oceano Pacifico (Giappone, Indonesia, Ande, Alaska…). Lì le placche tettoniche si scontrano e una scivola sotto l'altra.</p>`},
+{q:'Perché si formano i vulcani?',pr:1,k:['perche esistono','perche si formano','come nascono','come si formano','formazione','placche','tettonica','subduzione','dorsale','punto caldo','hot spot','origine'],a:`<p>I vulcani nascono in tre situazioni:</p><ul><li><b>Subduzione</b>: una placca scivola sotto un'altra e fonde (Italia, Giappone, Ande).</li><li><b>Dorsali oceaniche</b>: due placche si allontanano e il magma risale (Islanda).</li><li><b>Punti caldi</b>: risalite di magma dal mantello in mezzo a una placca (Hawaii).</li></ul>`},
+{k:['etna','mongibello','sicilia','catania'],a:`<p>L'<b>Etna</b>, in Sicilia, è il vulcano attivo più alto d'Europa (circa <b>3.300–3.400 m</b>, la quota cambia con le eruzioni) e uno dei più attivi del mondo.</p><ul><li>Ha <b>4 crateri sommitali</b> (Voragine, Bocca Nuova, Nord-Est e Sud-Est) e circa <b>300 coni</b> sui fianchi.</li><li>Fa sia colate di lava sia fontane di lava spettacolari.</li><li>Dal 2013 è <b>Patrimonio dell'UNESCO</b>.</li></ul>`},
+{q:'Cosa successe a Pompei?',pr:1,k:['vesuvio','pompei','ercolano','79','napoli','stabia'],a:`<p>Il <b>Vesuvio</b> (1.281 m), vicino a Napoli, esplose nel <b>79 d.C.</b> con un'eruzione pliniana: una colonna di cenere alta oltre 30 km e poi le <b>nubi ardenti</b> seppellirono <b>Pompei, Ercolano e Stabia</b>. Le città restarono sotto la cenere per secoli e oggi si possono visitare. L'ultima eruzione del Vesuvio è del <b>1944</b>.</p>`},
+{k:['stromboli','eolie','faro del mediterraneo'],a:`<p>Lo <b>Stromboli</b> (924 m), nelle isole Eolie, erutta quasi senza sosta da almeno <b>2.000 anni</b>: ogni pochi minuti fa una piccola esplosione di lapilli incandescenti. Per questo i marinai lo chiamavano il <b>"faro del Mediterraneo"</b>. Ha dato il nome alle eruzioni <b>stromboliane</b>.</p>`},
+{k:['campi flegrei','pozzuoli','bradisismo','solfatara'],a:`<p>I <b>Campi Flegrei</b>, vicino a Napoli, sono una grande <b>caldera</b> larga circa 12–15 km, nata da eruzioni enormi (la più grande circa 39.000 anni fa). Il suolo di Pozzuoli si alza e si abbassa: questo fenomeno si chiama <b>bradisismo</b>. L'ultima eruzione fu nel <b>1538</b> e creò il Monte Nuovo.</p>`},
+{k:['vulcano isola','isola di vulcano','nome vulcano','dio vulcano','parola vulcano','origine del nome'],a:`<p>La parola "vulcano" viene da <b>Vulcano</b>, il dio romano del fuoco e dei fabbri. Gli antichi pensavano che la sua fucina fosse sotto l'<b>isola di Vulcano</b>, nelle Eolie, che ha dato il nome a tutti i vulcani del mondo.</p>`},
+{k:['marsili','sottomarino','sottomarini','sott acqua','mare','oceano'],a:`<p>Molti vulcani sono <b>sottomarini</b>. Il più grande d'Europa è il <b>Marsili</b>, nel Mar Tirreno: lungo circa <b>70 km</b> e alto circa <b>3.000 m</b> dal fondale, ma la sua cima è ancora sotto il mare, a circa 500 m di profondità.</p>`},
+{k:['italia','italiani','in italia','vulcani italiani'],a:`<p>In Italia i principali vulcani attivi sono: <b>Etna</b>, <b>Stromboli</b>, <b>Vesuvio</b>, <b>Campi Flegrei</b>, <b>Vulcano</b>, <b>Ischia</b> e <b>Pantelleria</b>, più vulcani sottomarini come il <b>Marsili</b>. Sono sorvegliati giorno e notte dall'<b>INGV</b>.</p>`},
+{q:'Qual è stata l\'eruzione più forte della storia?',pr:1,k:['piu forte','piu potente','piu violenta','tambora','krakatoa','peggiore','piu distruttiva','storia'],a:`<p>L'eruzione più potente degli ultimi secoli è quella del <b>Tambora</b> (Indonesia) nel <b>1815</b>: causò decine di migliaia di vittime e raffreddò tutto il pianeta, tanto che il <b>1816</b> fu chiamato "l'anno senza estate".</p><p>Famosa anche quella del <b>Krakatoa</b> (1883): il boato fu sentito fino a circa <b>4.800 km</b> di distanza!</p>`},
+{k:['vei','indice','scala','misura','esplosivita'],a:`<p>La forza di un'eruzione si misura con l'<b>indice VEI</b> (Indice di Esplosività Vulcanica), da <b>0</b> a <b>8</b>. Ogni grado in più significa circa <b>10 volte</b> più materiale espulso. Il Vesuvio nel 79 d.C. era VEI 5, il Tambora nel 1815 VEI 7.</p>`},
+{k:['supervulcano','supervulcani','yellowstone','toba','super eruzione'],a:`<p>Un <b>supervulcano</b> può fare eruzioni di grado <b>VEI 8</b>, espellendo più di 1.000 km³ di materiale. Esempi: <b>Yellowstone</b> (USA), ultima supereruzione circa 640.000 anni fa, e <b>Toba</b> (Indonesia), circa 74.000 anni fa. Anche i Campi Flegrei sono spesso chiamati supervulcano.</p>`},
+{k:['tonga','hunga','2022','colonna piu alta'],a:`<p>Il 15 gennaio 2022 il vulcano sottomarino <b>Hunga Tonga</b>, nel Pacifico, fece un'esplosione enorme: la colonna eruttiva arrivò a circa <b>57 km</b> di altezza, la più alta mai misurata, e l'onda di pressione fece il giro della Terra più volte.</p>`},
+{k:['islanda','eyjafjallajokull','aerei','voli','2010'],a:`<p>Nel <b>2010</b> il vulcano islandese <b>Eyjafjallajökull</b> emise così tanta cenere che per giorni furono cancellati circa <b>100.000 voli</b> in Europa: la cenere è pericolosissima per i motori degli aerei.</p>`},
+{k:['prevedere','previsione','sorvegliare','monitorare','ingv','sismografo','avvisare','osservatorio'],a:`<p>Le eruzioni non si possono prevedere con esattezza, ma i vulcani si <b>sorvegliano</b> con sismografi (terremoti), GPS e satelliti (il suolo che si gonfia), e misurando i <b>gas</b>. In Italia lo fa l'<b>INGV</b>. L'<b>Osservatorio Vesuviano</b>, del 1841, è il più antico osservatorio vulcanologico del mondo.</p>`},
+{k:['vulcanologo','vulcanologia','studia','studiano','lavoro'],a:`<p>Il <b>vulcanologo</b> è lo scienziato che studia i vulcani: raccoglie campioni di lava e gas, misura i terremoti e le deformazioni del suolo e aiuta a proteggere le persone che vivono vicino ai vulcani. La scienza si chiama <b>vulcanologia</b>.</p>`},
+{q:'I vulcani sono utili?',pr:1,k:['utili','benefici','vantaggi','utilita','fertile','terreni','geotermica','energia','larderello'],a:`<p>Sì! I vulcani:</p><ul><li>rendono i terreni molto <b>fertili</b> (vigneti e agrumi sull'Etna e sul Vesuvio);</li><li>forniscono <b>energia geotermica</b>: a <b>Larderello</b> (Toscana) nel 1904 fu fatto il primo esperimento al mondo di elettricità dal calore della Terra;</li><li>danno materiali come pomice, ossidiana e pietra lavica;</li><li>hanno creato isole intere e gran parte dell'atmosfera terrestre.</li></ul>`},
+{k:['pomice','ossidiana','rocce','roccia','basalto','pietra'],a:`<p>Il magma raffreddato forma le <b>rocce magmatiche</b>. Alcune curiose:</p><ul><li><b>Pomice</b>: piena di bollicine, così leggera che <b>galleggia</b> sull'acqua.</li><li><b>Ossidiana</b>: un vetro vulcanico nero, usato nella preistoria per fare lame.</li><li><b>Basalto</b>: la roccia scura delle colate di lava.</li></ul>`},
+{k:['gas','gas vulcanici','fumo','zolfo','vapore','anidride'],a:`<p>I vulcani emettono soprattutto <b>vapore acqueo</b>, poi <b>anidride carbonica</b> (CO₂) e <b>anidride solforosa</b> (SO₂), che dà l'odore di "uova marce" insieme all'idrogeno solforato. Sono i gas a rendere esplosive le eruzioni.</p>`},
+{k:['fulmini','fulmine','lampi','temporale'],a:`<p>Sì, nelle nubi di cenere si formano dei <b>fulmini vulcanici</b>! Le particelle di cenere si scontrano tra loro e si caricano di elettricità, proprio come in un temporale.</p>`},
+{k:['geyser','fumarole','fumarola','sorgenti termali','terme'],a:`<p>Vicino ai vulcani ci sono altri fenomeni: le <b>fumarole</b> (getti di vapore e gas dal suolo), i <b>geyser</b> (getti di acqua bollente che esplodono a intervalli, famosi in Islanda e a Yellowstone) e le <b>sorgenti termali</b>.</p>`},
+{q:'Quando un vulcano è attivo, quiescente o spento?',pr:1,k:['attivo','spento','estinto','quiescente','dormiente','inattivo'],a:`<ul><li><b>Attivo</b>: ha eruttato negli ultimi 10.000 anni circa ed è ancora "vivo" (Etna, Stromboli).</li><li><b>Quiescente</b>: "dorme" da tempo ma può risvegliarsi (Vesuvio).</li><li><b>Spento</b> (estinto): non erutterà più, come molti vulcani antichi.</li></ul>`},
+{k:['caldera','caldere'],a:`<p>Una <b>caldera</b> è una grande conca, larga anche decine di km, che si forma quando dopo una grande eruzione la camera magmatica si svuota e la cima del vulcano <b>crolla</b>. Esempi: i Campi Flegrei, il lago di Bolsena e il lago di Bracciano (in caldere vulcaniche).</p>`},
+{k:['piu attivo','attivissimo','kilauea','sempre in eruzione','continuo'],a:`<p>Tra i vulcani più attivi del mondo ci sono il <b>Kīlauea</b> (Hawaii), che ha eruttato senza sosta dal 1983 al 2018, l'<b>Etna</b> e lo <b>Stromboli</b>, che erutta da almeno 2.000 anni.</p>`},
+{k:['cosa fare','sicurezza','pericolo','scappare','proteggersi','evacuazione'],a:`<p>In caso di eruzione bisogna seguire le istruzioni della <b>Protezione Civile</b>: allontanarsi dalle zone indicate, proteggersi da cenere e gas (mascherina, occhiali, restare al chiuso con le finestre chiuse) e non avvicinarsi mai alle colate. Intorno al Vesuvio e ai Campi Flegrei esistono piani di evacuazione apposta.</p>`},
+{k:['nascere','nato','nuovo vulcano','paricutin','campo','giovane'],a:`<p>Un vulcano può nascere anche all'improvviso: nel <b>1943</b> in Messico il <b>Paricutín</b> spuntò in un campo di mais, sotto gli occhi di un contadino. In un anno superò i <b>300 metri</b> di altezza!</p>`},
+{k:['crosta','mantello','nucleo','strati della terra','interno della terra'],a:`<p>La Terra è fatta a strati: la <b>crosta</b> (sottile, da 5 a 70 km), il <b>mantello</b> (roccia caldissima, in parte fusa: da lì viene il magma), il <b>nucleo esterno</b> (metallo liquido) e il <b>nucleo interno</b> (metallo solido, oltre 5.000 °C).</p>`},
+{k:['capelli di pele','pele','dea'],a:`<p>I <b>capelli di Pele</b> sono sottilissimi fili di vetro vulcanico che il vento forma dalle gocce di lava, alle Hawaii. Prendono il nome da <b>Pele</b>, la dea hawaiana dei vulcani.</p>`},
+{k:['fuji','giappone','sant elena','st helens','pinatubo','monte pelee'],a:`<ul><li><b>Fuji</b> (Giappone): stratovulcano di 3.776 m, simbolo del Paese; ultima eruzione nel 1707.</li><li><b>Sant'Elena</b> (USA): nel 1980 esplose lateralmente perdendo 400 m di altezza.</li><li><b>Pinatubo</b> (Filippine): nel 1991 una delle eruzioni più grandi del '900, raffreddò il clima del pianeta di circa mezzo grado.</li></ul>`}
+];
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();}
+function stem(w){return w.length>5?w.slice(0,-2):w.length>3?w.slice(0,-1):w;}
+KB.forEach(e=>e.kk=e.k.map(k=>norm(k).split(' ').map(stem)));
+function answer(q){
+  const t=norm(q).split(' ').filter(Boolean).map(stem);
+  const m=w=>t.some(x=>x===w||(w.length>=4&&x.startsWith(w)));
+  const sc=KB.map(e=>({e,s:e.kk.reduce((a,kw)=>a+(kw.every(m)?(kw.length>1?kw.length*1.5:1):0),0)})).sort((a,b)=>b.s-a.s);
+  if(!sc[0].s)return `<p>Mmm, su questo non sono sicuro 🤔. Prova a chiedermi di: <b>crateri</b>, <b>eruzioni effusive o esplosive</b>, <b>vulcano più grande o più alto</b>, <b>Etna</b>, <b>Vesuvio e Pompei</b>, <b>Stromboli</b>, <b>tipi di vulcani</b>, <b>temperatura della lava</b>, <b>vulcani su Marte</b>…</p>`;
+  let out=sc[0].e.a;
+  if(sc[1].s>=3||(sc[1].s>=2&&sc[1].s>=sc[0].s*.6))out+=sc[1].e.a;
+  return out;
+}
+const msgs=$('#msgs');
+function add(html,who){const d=document.createElement('div');d.className='msg '+who;if(who==='me')d.textContent=html;else d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
+function ask(q){
+  q=q.trim();if(!q)return;add(q,'me');$('#q').value='';
+  const t=add('<span class="typing"><span></span><span></span><span></span></span>','bot');
+  setTimeout(()=>{t.innerHTML=answer(q);msgs.scrollTop=msgs.scrollHeight;},rnd(500,900));
+}
+function hello(){add(KB[0].a,'bot');}
+const SUG=['Qual è il vulcano più grande del mondo e dove sta?','Quanti crateri può avere un vulcano?','Che differenza c\'è tra magma e lava?','Cos\'è un\'eruzione esplosiva?','Cosa successe a Pompei?','Quanto è calda la lava?','Esistono vulcani su Marte?','Quanti crateri ha l\'Etna?'];
+$('#sugg').innerHTML=SUG.map(s=>`<button class="chip" type="button">${s}</button>`).join('');
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>ask(c.textContent)));
+$('#ask').addEventListener('submit',e=>{e.preventDefault();ask($('#q').value);});
+
+/* FAQ per la versione PDF */
+$('#faq').innerHTML=KB.filter(e=>e.pr).map(e=>`<div><h3>${e.q}</h3>${e.a}</div>`).join('');
+
+window.addEventListener('hashchange',()=>show(location.hash==='#ai'?'ai':'pres'));
+if(location.hash==='#ai')show('ai');
+}
+</script>
+</body>
+</html>
